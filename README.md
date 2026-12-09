@@ -9,7 +9,7 @@
 
 This repository contains:
 1. **Live Interactive Web Application** (React 19 + TypeScript + Tailwind CSS v4 + Firebase Auth & Cloud Firestore)
-2. **Installable Laravel 13 Composer Extension** (`online-store/laravel-commerce`) — downloadable directly as a `.zip` from the web UI and ready to install in any Laravel 13 project or publish to Packagist.
+2. **Installable Laravel 13 Composer Extension** (`composer require online-store/complete-solution`) — downloadable directly as a `.zip` from the web UI and ready to install in any Laravel 13 project or publish to Packagist.
 
 ---
 
@@ -109,7 +109,7 @@ mv ~/Downloads/online-store-laravel-commerce packages/online-store/laravel-comme
 3. Require the extension via Composer, run the Artisan installer, and migrate your database:
 
 ```bash
-composer require online-store/laravel-commerce:@dev
+composer require online-store/complete-solution :@dev
 php artisan online-store:install
 php artisan migrate
 ```
@@ -120,7 +120,7 @@ Laravel 13 automatically discovers `OnlineStore\Commerce\OnlineStoreServiceProvi
 
 
 ```bash
-composer require online-store/laravel-commerce
+ccomposer require online-store/complete-solution
 php artisan online-store:install
 php artisan migrate
 ```
