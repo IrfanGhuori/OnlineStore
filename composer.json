@@ -1,0 +1,41 @@
+{
+  "name": "online-store/laravel-commerce",
+  "description": "Installable Laravel 13 multi-item Online Store extension with Admin Panel and User Panel.",
+  "keywords": [
+    "laravel",
+    "laravel-13",
+    "ecommerce",
+    "multi-item",
+    "admin-panel",
+    "online-store"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Online Store",
+      "email": "support@onlinestore.example"
+    }
+  ],
+  "require": {
+    "php": "^8.3|^8.4",
+    "illuminate/support": "^13.0",
+    "illuminate/database": "^13.0",
+    "illuminate/routing": "^13.0",
+    "illuminate/console": "^13.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "OnlineStore\\Commerce\\": "src/"
+    }
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "OnlineStore\\Commerce\\OnlineStoreServiceProvider"
+      ]
+    }
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true
+}
