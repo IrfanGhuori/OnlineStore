@@ -3,6 +3,7 @@ import {
   Check,
   Code2,
   Copy,
+  Download,
   Edit3,
   LayoutDashboard,
   Minus,
@@ -16,10 +17,13 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import {
-  LARAVEL_13_SCAFFOLD_FILES,
   PRODUCT_IMAGE_PRESETS,
   formatCents,
 } from '../lib/catalogData';
+import {
+  LARAVEL_EXTENSION_FILES,
+  downloadLaravelExtensionZip,
+} from '../lib/laravelExtensionPackage';
 import {
   adjustProductStock,
   createProduct,
@@ -119,9 +123,10 @@ export function AdminPanelView({
   const [newAdminEmail, setNewAdminEmail] = useState('');
   const [adminRoleError, setAdminRoleError] = useState<string | null>(null);
 
-  // Laravel 13 scaffold viewer
+  // Laravel 13 extension viewer
   const [selectedLaravelIdx, setSelectedLaravelIdx] = useState(0);
   const [copiedLaravel, setCopiedLaravel] = useState(false);
+  const [downloadingZip, setDownloadingZip] = useState(false);
 
   useEffect(() => {
     setBundleMin(settings.bundleMinItems);
@@ -374,10 +379,19 @@ export function AdminPanelView({
   };
 
   const handleCopyLaravel = async () => {
-    const file = LARAVEL_13_SCAFFOLD_FILES[selectedLaravelIdx];
+    const file = LARAVEL_EXTENSION_FILES[selectedLaravelIdx];
     await navigator.clipboard.writeText(file.code);
     setCopiedLaravel(true);
     setTimeout(() => setCopiedLaravel(false), 1800);
+  };
+
+  const handleDownloadExtensionZip = async () => {
+    setDownloadingZip(true);
+    try {
+      await downloadLaravelExtensionZip();
+    } finally {
+      setDownloadingZip(false);
+    }
   };
 
   if (!authReady) {
@@ -431,7 +445,7 @@ export function AdminPanelView({
     { id: 'products', label: 'Products & Stock', icon: <Package className="w-4 h-4" /> },
     { id: 'orders', label: 'Orders', icon: <ShoppingCart className="w-4 h-4" /> },
     { id: 'customers', label: 'Customers & Roles', icon: <Users className="w-4 h-4" /> },
-    { id: 'laravel', label: 'Laravel 13 Blueprint', icon: <Code2 className="w-4 h-4" /> },
+    { id: 'laravel', label: 'Laravel 13 Extension', icon: <Code2 className="w-4 h-4" /> },
   ];
 
   const activeNavLabel = navItems.find((n) => n.id === activeTab)?.label ?? 'Overview';
@@ -1083,62 +1097,84 @@ export function AdminPanelView({
             </div>
           )}
 
-          {/* TAB 5: LARAVEL 13 BLUEPRINT EXPORT */}
+          {/* TAB 5: LARAVEL 13 EXTENSION PACKAGE */}
           {activeTab === 'laravel' && (
-            <div className="bg-white border border-[#E6E4DD] rounded-lg overflow-hidden">
-              <div className="p-5 border-b border-[#ECEAE3] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-4">
+              <div className="bg-white border border-[#E6E4DD] rounded-lg p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                   <h2 className="text-sm font-semibold text-zinc-900">
-                    Laravel 13 Multi-Item Commerce MVC Scaffold
+                    Online Store — Installable Laravel 13 Composer Extension
                   </h2>
-                  <p className="text-xs text-zinc-500 mt-0.5">
-                    Ready-to-paste migrations, routes, User checkout transaction, and Admin inventory controller matching this app&apos;s schema.
+                  <p className="text-xs text-zinc-500 mt-1 max-w-2xl">
+                    Packaged as <span className="font-mono text-zinc-800">online-store/laravel-commerce</span> with auto-discovered ServiceProvider, Artisan installer (<span className="font-mono text-zinc-800">php artisan online-store:install</span>), <span className="font-mono text-zinc-800">composer.json</span> for Packagist/Composer, and <span className="font-mono text-zinc-800">package.json</span> for Vite assets.
                   </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => void handleCopyLaravel()}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold bg-zinc-900 text-[#FAF9F6] rounded-md hover:bg-zinc-800 whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  {copiedLaravel ? (
-                    <>
-                      <Check className="w-3.5 h-3.5" />
-                      <span>Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3.5 h-3.5" />
-                      <span>Copy File</span>
-                    </>
-                  )}
-                </button>
-              </div>
-
-              <div className="border-b border-[#ECEAE3] bg-[#F8F7F4] px-4 py-2 flex flex-wrap gap-2">
-                {LARAVEL_13_SCAFFOLD_FILES.map((file, idx) => (
+                <div className="flex items-center gap-2.5 shrink-0">
                   <button
-                    key={file.path}
                     type="button"
-                    onClick={() => setSelectedLaravelIdx(idx)}
-                    className={`px-3 py-1.5 text-xs font-mono rounded transition-colors cursor-pointer ${
-                      selectedLaravelIdx === idx
-                        ? 'bg-zinc-900 text-white'
-                        : 'text-zinc-600 hover:bg-[#ECEAE3]'
-                    }`}
+                    onClick={() => void handleCopyLaravel()}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold border border-[#D4D1C7] bg-white text-zinc-900 rounded-md hover:bg-[#F3F1EC] whitespace-nowrap shrink-0 cursor-pointer"
                   >
-                    {file.path.split('/').pop()}
+                    {copiedLaravel ? (
+                      <>
+                        <Check className="w-3.5 h-3.5" />
+                        <span>Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5" />
+                        <span>Copy File</span>
+                      </>
+                    )}
                   </button>
-                ))}
+                  <button
+                    type="button"
+                    disabled={downloadingZip}
+                    onClick={() => void handleDownloadExtensionZip()}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold bg-zinc-900 text-[#FAF9F6] rounded-md hover:bg-zinc-800 disabled:opacity-60 whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>
+                      {downloadingZip ? 'Packaging ZIP...' : 'Download Extension (.zip)'}
+                    </span>
+                  </button>
+                </div>
               </div>
 
-              <div className="p-5 bg-[#18181B] text-zinc-100 overflow-x-auto">
-                <p className="text-xs font-mono text-zinc-400 mb-3">
-                  {LARAVEL_13_SCAFFOLD_FILES[selectedLaravelIdx].path} —{' '}
-                  {LARAVEL_13_SCAFFOLD_FILES[selectedLaravelIdx].label}
-                </p>
-                <pre className="text-xs font-mono leading-relaxed">
-                  <code>{LARAVEL_13_SCAFFOLD_FILES[selectedLaravelIdx].code}</code>
-                </pre>
+              <div className="bg-white border border-[#E6E4DD] rounded-lg overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+                <div className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-[#ECEAE3] bg-[#F8F7F4] p-3 space-y-1 max-h-[540px] overflow-y-auto">
+                  {LARAVEL_EXTENSION_FILES.map((file, idx) => (
+                    <button
+                      key={file.path}
+                      type="button"
+                      onClick={() => setSelectedLaravelIdx(idx)}
+                      className={`w-full text-left px-3 py-2 rounded-md transition-colors cursor-pointer ${
+                        selectedLaravelIdx === idx
+                          ? 'bg-zinc-900 text-white'
+                          : 'text-zinc-700 hover:bg-[#ECEAE3]'
+                      }`}
+                    >
+                      <p className="text-xs font-mono truncate">{file.path}</p>
+                      <p
+                        className={`text-[11px] truncate ${
+                          selectedLaravelIdx === idx ? 'text-zinc-300' : 'text-zinc-500'
+                        }`}
+                      >
+                        {file.category}
+                      </p>
+                    </button>
+                  ))}
+                </div>
+
+                <div className="lg:col-span-8 p-5 bg-[#18181B] text-zinc-100 overflow-x-auto max-h-[540px]">
+                  <p className="text-xs font-mono text-zinc-400 mb-3">
+                    {LARAVEL_EXTENSION_FILES[selectedLaravelIdx].path} —{' '}
+                    {LARAVEL_EXTENSION_FILES[selectedLaravelIdx].description}
+                  </p>
+                  <pre className="text-xs font-mono leading-relaxed">
+                    <code>{LARAVEL_EXTENSION_FILES[selectedLaravelIdx].code}</code>
+                  </pre>
+                </div>
               </div>
             </div>
           )}

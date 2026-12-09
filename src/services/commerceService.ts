@@ -223,8 +223,9 @@ export async function fetchStoreSettings(): Promise<StoreSettings> {
     const snap = await getDoc(doc(db, 'settings', 'store'));
     if (!snap.exists()) return DEFAULT_STORE_SETTINGS;
     const data = snap.data();
+    const rawName = String(data.storeName ?? DEFAULT_STORE_SETTINGS.storeName);
     return {
-      storeName: String(data.storeName ?? DEFAULT_STORE_SETTINGS.storeName),
+      storeName: rawName === 'Vesper & Co.' ? 'Online Store' : rawName,
       bundleMinItems: Number(data.bundleMinItems ?? DEFAULT_STORE_SETTINGS.bundleMinItems),
       bundleDiscountPercent: Number(
         data.bundleDiscountPercent ?? DEFAULT_STORE_SETTINGS.bundleDiscountPercent
@@ -241,7 +242,7 @@ export async function saveStoreSettings(settings: StoreSettings): Promise<void> 
   const path = 'settings/store';
   try {
     await setDoc(doc(db, 'settings', 'store'), {
-      storeName: settings.storeName.trim().slice(0, 80) || 'Vesper & Co.',
+      storeName: settings.storeName.trim().slice(0, 80) || 'Online Store',
       bundleMinItems: Math.max(2, Math.min(20, Math.round(settings.bundleMinItems))),
       bundleDiscountPercent: Math.max(
         0,

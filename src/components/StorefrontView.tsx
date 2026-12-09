@@ -445,7 +445,7 @@ export function StorefrontView({
             <span aria-hidden="true">·</span>
             <span>Curated Multi-Item Commerce</span>
           </div>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center gap-6">
             <a href="#catalog-section" className="hover:text-zinc-900">
               Catalog
             </a>
@@ -462,6 +462,17 @@ export function StorefrontView({
               className="hover:text-zinc-900 cursor-pointer"
             >
               Merchant Admin
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                void import('../lib/laravelExtensionPackage').then((m) =>
+                  m.downloadLaravelExtensionZip()
+                );
+              }}
+              className="hover:text-zinc-900 cursor-pointer font-medium text-zinc-700"
+            >
+              Download Laravel 13 Extension (.zip)
             </button>
           </div>
         </div>

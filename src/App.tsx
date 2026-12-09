@@ -13,7 +13,7 @@ import {
 import { fetchProducts, fetchStoreSettings } from './services/commerceService';
 import { CartItem, Product, StoreSettings } from './types/commerce';
 
-const CART_STORAGE_KEY = 'vesper_multi_item_bag_v1';
+const CART_STORAGE_KEY = 'online_store_multi_item_bag_v1';
 
 function CommerceWorkspace() {
   const [activePanel, setActivePanel] = useState<ActivePanel>('storefront');
