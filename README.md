@@ -118,26 +118,6 @@ Laravel 13 automatically discovers `OnlineStore\Commerce\OnlineStoreServiceProvi
 
 ---
 
-### Option B: Publish to GitHub & Packagist
-
-> **Note:** Composer and Packagist require `composer.json` at the root of the extension repository. `package.json` is also included for optional Vite/Tailwind frontend asset compilation.
-
-1. Create a new GitHub repository (for example, `your-org/online-store-laravel-commerce`) and push the extracted `online-store-laravel-commerce/` contents:
-
-```bash
-cd online-store-laravel-commerce
-git init
-git add .
-git commit -m "Initial release of Online Store Laravel 13 extension"
-git branch -M main
-git remote add origin https://github.com/your-org/online-store-laravel-commerce.git
-git push -u origin main
-git tag v1.0.0
-git push origin v1.0.0
-```
-
-2. Submit the GitHub repository URL on [packagist.org/packages/submit](https://packagist.org/packages/submit).
-3. Once indexed on Packagist, install it into any Laravel 13 project with:
 
 ```bash
 composer require online-store/laravel-commerce
