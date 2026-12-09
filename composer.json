@@ -1,5 +1,5 @@
 {
-  "name": "online-store/laravel-commerce",
+  "name": "laravel-onlinestore/composer",
   "description": "Installable Laravel 13 multi-item Online Store extension with Admin Panel and User Panel.",
   "keywords": [
     "laravel",
@@ -14,7 +14,7 @@
   "authors": [
     {
       "name": "Online Store",
-      "email": "support@onlinestore.example"
+      "email": "webdeveloper1119@hotmail.com"
     }
   ],
   "require": {
