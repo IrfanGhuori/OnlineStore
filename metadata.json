@@ -1,0 +1,6 @@
+{
+  "name": "Vesper & Co. Commerce",
+  "description": "Multi-item retail storefront and merchant admin console for curated architectural home, lighting, and desk objects.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
