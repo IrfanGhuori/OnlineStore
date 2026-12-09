@@ -79,35 +79,50 @@ export const LARAVEL_EXTENSION_FILES: ExtensionFile[] = [
   {
     path: 'README.md',
     category: 'Manifest',
-    description: 'Installation guide for Packagist / Composer & Laravel 13',
+    description: 'Complete GitHub README with Packagist, Laravel 13 install, and usage tutorial',
     code: `# Online Store — Laravel 13 Multi-Item Extension
+
+[![Laravel 13](https://img.shields.io/badge/Laravel-13.x-FF2D20?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com)
+[![PHP 8.3+](https://img.shields.io/badge/PHP-8.3%2B-777BB4?style=flat-square&logo=php&logoColor=white)](https://www.php.net)
+[![License: MIT](https://img.shields.io/badge/License-MIT-18181B?style=flat-square)](LICENSE)
 
 Installable Laravel 13 Composer package providing a complete **User Panel** (Storefront, Multi-Item Bag, Bundle Discount Checkout, Order Tracking) and **Admin Panel** (Dashboard KPIs, Product/Stock CRUD, Order Fulfillment).
 
-> **Note for Composer / Packagist:** Composer reads \`composer.json\` at the package root when publishing to [packagist.org](https://packagist.org). \`package.json\` is included alongside it for optional frontend Vite/Tailwind asset builds.
+> **Composer & Packagist Note:** Composer and [packagist.org](https://packagist.org) use \`composer.json\` at the package root. \`package.json\` is included alongside it for optional Vite/Tailwind frontend asset compilation.
 
-## 1. Install via Composer (Packagist)
+---
+
+## Requirements
+
+- PHP \`8.3\` or \`8.4\`
+- Laravel \`13.x\`
+- Composer \`2.x\`
+
+---
+
+## Tutorial 1: Install Locally in Your Laravel 13 Project
+
+1. Extract this package into \`packages/online-store/laravel-commerce\` inside your Laravel 13 project:
 
 \`\`\`bash
-composer require online-store/laravel-commerce
-php artisan online-store:install
-php artisan migrate
+mkdir -p packages/online-store
+mv online-store-laravel-commerce packages/online-store/laravel-commerce
 \`\`\`
 
-## 2. Local Path Installation (Before Publishing to Packagist)
-
-Unzip this archive into \`packages/online-store/laravel-commerce\` inside your Laravel 13 project, then add to your root \`composer.json\`:
+2. Add the local path repository to your Laravel app's root \`composer.json\`:
 
 \`\`\`json
-"repositories": [
-  {
-    "type": "path",
-    "url": "packages/online-store/laravel-commerce"
-  }
-]
+{
+  "repositories": [
+    {
+      "type": "path",
+      "url": "packages/online-store/laravel-commerce"
+    }
+  ]
+}
 \`\`\`
 
-Then run:
+3. Install the extension, publish config/migrations, and migrate:
 
 \`\`\`bash
 composer require online-store/laravel-commerce:@dev
@@ -115,13 +130,66 @@ php artisan online-store:install
 php artisan migrate
 \`\`\`
 
-## 3. Routes
+---
 
-- **User Storefront:** \`/shop\`
-- **User Orders:** \`/shop/my-orders\`
-- **Admin Dashboard:** \`/admin/store\`
-- **Admin Products:** \`/admin/store/products\`
-- **Admin Orders:** \`/admin/store/orders\`
+## Tutorial 2: Publish to GitHub & Packagist
+
+1. Push this directory to a public GitHub repository:
+
+\`\`\`bash
+git init
+git add .
+git commit -m "Initial release of Online Store Laravel 13 extension"
+git branch -M main
+git remote add origin https://github.com/your-org/online-store-laravel-commerce.git
+git push -u origin main
+git tag v1.0.0
+git push origin v1.0.0
+\`\`\`
+
+2. Submit your repository URL at [packagist.org/packages/submit](https://packagist.org/packages/submit).
+3. Install in any Laravel 13 project with:
+
+\`\`\`bash
+composer require online-store/laravel-commerce
+php artisan online-store:install
+php artisan migrate
+\`\`\`
+
+---
+
+## Tutorial 3: Configure Admin Access & Custom Views
+
+Publish views if you want to customize the Blade templates:
+
+\`\`\`bash
+php artisan vendor:publish --tag=online-store-views
+\`\`\`
+
+Update \`config/online-store.php\` to restrict Admin Panel access with your authorization gate:
+
+\`\`\`php
+'admin_middleware' => ['web', 'auth', 'verified', 'can:admin-access'],
+\`\`\`
+
+---
+
+## Routes Reference
+
+| Panel | Route | Action |
+| :--- | :--- | :--- |
+| **User Storefront** | \`/shop\` | Multi-item catalog & search |
+| **User Checkout** | \`POST /shop/checkout\` | Atomic order creation & stock lock |
+| **User Orders** | \`/shop/my-orders\` | Order receipts & cancellation |
+| **Admin Dashboard** | \`/admin/store\` | Revenue KPIs & alerts |
+| **Admin Products** | \`/admin/store/products\` | Inventory CRUD |
+| **Admin Orders** | \`/admin/store/orders\` | Fulfillment updates |
+
+---
+
+## License
+
+MIT License.
 `,
   },
   {
